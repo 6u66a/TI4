@@ -9,26 +9,46 @@
     <h3 style="color: white">{{provided()[colorEnum.black]}}</h3>
 </mat-toolbar>
 <mat-toolbar class="tech-color-toolbar" color="secondary">
-    <button mat-icon-button matRippleDisabled type="button" [attr.aria-pressed]="selectedTechColors()[colorEnum.green] === 1"
-            [title]="selectedTechColors()[colorEnum.green] === 1 ? 'Deselect Biotic' : 'Select Biotic'"
-            (click)="toggleTechColor(colorEnum.green)">
-        <img class="tech-color-icon" [src]="selectedTechColors()[colorEnum.green] === 1 ? 'assets/generalIcons/Biotic light.png' : 'assets/generalIcons/Biotic dark.png'" alt="Biotic">
-    </button>
-    <button mat-icon-button matRippleDisabled type="button" [attr.aria-pressed]="selectedTechColors()[colorEnum.yellow] === 1"
-            [title]="selectedTechColors()[colorEnum.yellow] === 1 ? 'Deselect Cybernetic' : 'Select Cybernetic'"
-            (click)="toggleTechColor(colorEnum.yellow)">
-        <img class="tech-color-icon" [src]="selectedTechColors()[colorEnum.yellow] === 1 ? 'assets/generalIcons/Cybernetic light.png' : 'assets/generalIcons/Cybernetic dark.png'" alt="Cybernetic">
-    </button>
-    <button mat-icon-button matRippleDisabled type="button" [attr.aria-pressed]="selectedTechColors()[colorEnum.blue] === 1"
-            [title]="selectedTechColors()[colorEnum.blue] === 1 ? 'Deselect Propulsion' : 'Select Propulsion'"
-            (click)="toggleTechColor(colorEnum.blue)">
-        <img class="tech-color-icon" [src]="selectedTechColors()[colorEnum.blue] === 1 ? 'assets/generalIcons/Propulsion light.png' : 'assets/generalIcons/Propulsion dark.png'" alt="Propulsion">
-    </button>
-    <button mat-icon-button matRippleDisabled type="button" [attr.aria-pressed]="selectedTechColors()[colorEnum.red] === 1"
-            [title]="selectedTechColors()[colorEnum.red] === 1 ? 'Deselect Warfare' : 'Select Warfare'"
-            (click)="toggleTechColor(colorEnum.red)">
-        <img class="tech-color-icon" [src]="selectedTechColors()[colorEnum.red] === 1 ? 'assets/generalIcons/Warfare light.png' : 'assets/generalIcons/Warfare dark.png'" alt="Warfare">
-    </button>
+    <span class="tech-color-group">
+        <button *ngFor="let index of selectedTechColorIndices(colorEnum.green)" mat-icon-button matRippleDisabled type="button"
+                aria-pressed="true" title="Deselect one Biotic" (click)="deselectTechColor(colorEnum.green)">
+            <img class="tech-color-icon" src="assets/generalIcons/Biotic light.png" alt="Biotic selected">
+        </button>
+        <button mat-icon-button matRippleDisabled type="button" aria-pressed="false" title="Select another Biotic"
+                (click)="selectTechColor(colorEnum.green)">
+            <img class="tech-color-icon" src="assets/generalIcons/Biotic dark.png" alt="Biotic">
+        </button>
+    </span>
+    <span class="tech-color-group">
+        <button *ngFor="let index of selectedTechColorIndices(colorEnum.yellow)" mat-icon-button matRippleDisabled type="button"
+                aria-pressed="true" title="Deselect one Cybernetic" (click)="deselectTechColor(colorEnum.yellow)">
+            <img class="tech-color-icon" src="assets/generalIcons/Cybernetic light.png" alt="Cybernetic selected">
+        </button>
+        <button mat-icon-button matRippleDisabled type="button" aria-pressed="false" title="Select another Cybernetic"
+                (click)="selectTechColor(colorEnum.yellow)">
+            <img class="tech-color-icon" src="assets/generalIcons/Cybernetic dark.png" alt="Cybernetic">
+        </button>
+    </span>
+    <span class="tech-color-group">
+        <button *ngFor="let index of selectedTechColorIndices(colorEnum.blue)" mat-icon-button matRippleDisabled type="button"
+                aria-pressed="true" title="Deselect one Propulsion" (click)="deselectTechColor(colorEnum.blue)">
+            <img class="tech-color-icon" src="assets/generalIcons/Propulsion light.png" alt="Propulsion selected">
+        </button>
+        <button mat-icon-button matRippleDisabled type="button" aria-pressed="false" title="Select another Propulsion"
+                (click)="selectTechColor(colorEnum.blue)">
+            <img class="tech-color-icon" src="assets/generalIcons/Propulsion dark.png" alt="Propulsion">
+        </button>
+    </span>
+    <span class="tech-color-group">
+        <button *ngFor="let index of selectedTechColorIndices(colorEnum.red)" mat-icon-button matRippleDisabled type="button"
+                aria-pressed="true" title="Deselect one Warfare" (click)="deselectTechColor(colorEnum.red)">
+            <img class="tech-color-icon" src="assets/generalIcons/Warfare light.png" alt="Warfare selected">
+        </button>
+        <button mat-icon-button matRippleDisabled type="button" aria-pressed="false" title="Select another Warfare"
+                (click)="selectTechColor(colorEnum.red)">
+            <img class="tech-color-icon" src="assets/generalIcons/Warfare dark.png" alt="Warfare">
+        </button>
+    </span>
 </mat-toolbar>
 <mat-accordion>
     <app-tech (researched)="onResearched($event)" *ngFor="let tech of state()?.tech" [tech]="tech" [provided]="provided()">

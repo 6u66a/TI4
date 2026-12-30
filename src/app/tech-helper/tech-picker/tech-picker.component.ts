@@ -59,11 +59,29 @@ export class TechPickerComponent implements OnInit {
     return itemA.researchDistance - itemB.researchDistance;
   }
 
-  toggleTechColor(color: TechColor): void {
-    const selected = this.selectedTechColors()[color] === 1;
-    this.selectedTechColors.update(colors => ({ ...colors, [color]: selected ? 0 : 1 }));
+  selectedTechColorIndices(color: TechColor): number[] {
+    const count = this.selectedTechColors()[color] ?? 0;
+    return Array.from({ length: count }, (_, index) => index);
+  }
 
-    const nextProvided = { ...this.provided(), [color]: this.provided()[color] + (selected ? -1 : 1) };
+  selectTechColor(color: TechColor): void {
+    const count = this.selectedTechColors()[color] ?? 0;
+    this.setSelectedTechColorCount(color, count + 1);
+  }
+
+  deselectTechColor(color: TechColor): void {
+    const count = this.selectedTechColors()[color] ?? 0;
+    if (count === 0) {
+      return;
+    }
+    this.setSelectedTechColorCount(color, count - 1);
+  }
+
+  private setSelectedTechColorCount(color: TechColor, nextCount: number): void {
+    const count = this.selectedTechColors()[color] ?? 0;
+    this.selectedTechColors.update(colors => ({ ...colors, [color]: nextCount }));
+
+    const nextProvided = { ...this.provided(), [color]: this.provided()[color] + (nextCount - count) };
     this.provided.set(nextProvided);
     this.state.update(state => state ? {
       ...state,

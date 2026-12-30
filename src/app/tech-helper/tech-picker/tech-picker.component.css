@@ -15,9 +15,15 @@ h3 {
 	text-align: right;
 }
 
+
 .tech-color-toolbar {
 	gap: 8px;
 	justify-content: center;
+}
+
+.tech-color-group {
+	display: inline-flex;
+	gap: 4px;
 }
 
 .tech-color-icon {
