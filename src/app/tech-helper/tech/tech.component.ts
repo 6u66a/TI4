@@ -11,7 +11,7 @@ import { Edition } from '../../data/data';
 export class TechComponent {
 
   tech = input<RuntimeTech>({
-    tech: { id: 0, name: "", requirements: [], description: "", provides: 0, edition: Edition.Base },
+    tech: { id: 0, name: "", requirements: [], description: "", provides: 0, edition: Edition.Base, rank: 0 },
     provided: {},
     researched: false,
     researchDistance: 0,

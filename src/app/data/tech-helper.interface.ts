@@ -15,6 +15,7 @@ export interface Tech {
   provides: TechColor;
   description: String;
   edition: Edition;
+  rank: number;
 }
 
 export interface RuntimeTech {
