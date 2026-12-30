@@ -44,10 +44,11 @@ export class TechPickerComponent implements OnInit {
     } else if (!itemA.available && itemB.available) {
       return 1;
     }
-    if (itemA.tech.name < itemB.tech.name && itemA.researchDistance === itemB.researchDistance) {
-      return -1;
-    } else if (itemA.tech.name > itemB.tech.name && itemA.researchDistance === itemB.researchDistance) {
-      return 1;
+    if (itemA.available && itemB.available) {
+      return itemB.tech.rank - itemA.tech.rank;
+    }
+    if (itemA.researchDistance === itemB.researchDistance) {
+      return itemB.tech.rank - itemA.tech.rank;
     }
     return itemA.researchDistance - itemB.researchDistance;
   }
