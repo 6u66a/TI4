@@ -23,6 +23,12 @@ export class TechPickerComponent implements OnInit {
 
   public colorEnum = TechColor;
   public Arr = Array;
+  public selectedTechColors = signal<TechColors>({
+    [TechColor.green]: 0,
+    [TechColor.yellow]: 0,
+    [TechColor.blue]: 0,
+    [TechColor.red]: 0
+  });
   faction = input<Faction>();
   tech = input<Tech[]>([]);
 
@@ -51,6 +57,21 @@ export class TechPickerComponent implements OnInit {
       return itemB.tech.rank - itemA.tech.rank;
     }
     return itemA.researchDistance - itemB.researchDistance;
+  }
+
+  toggleTechColor(color: TechColor): void {
+    const selected = this.selectedTechColors()[color] === 1;
+    this.selectedTechColors.update(colors => ({ ...colors, [color]: selected ? 0 : 1 }));
+
+    const nextProvided = { ...this.provided(), [color]: this.provided()[color] + (selected ? -1 : 1) };
+    this.provided.set(nextProvided);
+    this.state.update(state => state ? {
+      ...state,
+      tech: state.tech
+        .map(item => ({ ...item, provided: nextProvided }))
+        .map(item => { this.updateRequirements(item); return item; })
+        .sort(this.distanceSorter)
+    } : state);
   }
 
   ngOnInit() {

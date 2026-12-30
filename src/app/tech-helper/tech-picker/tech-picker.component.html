@@ -8,6 +8,28 @@
     <h3 style="color: blue">{{provided()[colorEnum.blue]}}</h3>
     <h3 style="color: white">{{provided()[colorEnum.black]}}</h3>
 </mat-toolbar>
+<mat-toolbar class="tech-color-toolbar" color="secondary">
+    <button mat-icon-button matRippleDisabled type="button" [attr.aria-pressed]="selectedTechColors()[colorEnum.green] === 1"
+            [title]="selectedTechColors()[colorEnum.green] === 1 ? 'Deselect Biotic' : 'Select Biotic'"
+            (click)="toggleTechColor(colorEnum.green)">
+        <img class="tech-color-icon" [src]="selectedTechColors()[colorEnum.green] === 1 ? 'assets/generalIcons/Biotic light.png' : 'assets/generalIcons/Biotic dark.png'" alt="Biotic">
+    </button>
+    <button mat-icon-button matRippleDisabled type="button" [attr.aria-pressed]="selectedTechColors()[colorEnum.yellow] === 1"
+            [title]="selectedTechColors()[colorEnum.yellow] === 1 ? 'Deselect Cybernetic' : 'Select Cybernetic'"
+            (click)="toggleTechColor(colorEnum.yellow)">
+        <img class="tech-color-icon" [src]="selectedTechColors()[colorEnum.yellow] === 1 ? 'assets/generalIcons/Cybernetic light.png' : 'assets/generalIcons/Cybernetic dark.png'" alt="Cybernetic">
+    </button>
+    <button mat-icon-button matRippleDisabled type="button" [attr.aria-pressed]="selectedTechColors()[colorEnum.blue] === 1"
+            [title]="selectedTechColors()[colorEnum.blue] === 1 ? 'Deselect Propulsion' : 'Select Propulsion'"
+            (click)="toggleTechColor(colorEnum.blue)">
+        <img class="tech-color-icon" [src]="selectedTechColors()[colorEnum.blue] === 1 ? 'assets/generalIcons/Propulsion light.png' : 'assets/generalIcons/Propulsion dark.png'" alt="Propulsion">
+    </button>
+    <button mat-icon-button matRippleDisabled type="button" [attr.aria-pressed]="selectedTechColors()[colorEnum.red] === 1"
+            [title]="selectedTechColors()[colorEnum.red] === 1 ? 'Deselect Warfare' : 'Select Warfare'"
+            (click)="toggleTechColor(colorEnum.red)">
+        <img class="tech-color-icon" [src]="selectedTechColors()[colorEnum.red] === 1 ? 'assets/generalIcons/Warfare light.png' : 'assets/generalIcons/Warfare dark.png'" alt="Warfare">
+    </button>
+</mat-toolbar>
 <mat-accordion>
     <app-tech (researched)="onResearched($event)" *ngFor="let tech of state()?.tech" [tech]="tech" [provided]="provided()">
     </app-tech>

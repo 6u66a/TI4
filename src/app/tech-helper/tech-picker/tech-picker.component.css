@@ -14,3 +14,14 @@ h3 {
 	margin: 0 0 0 12px;
 	text-align: right;
 }
+
+.tech-color-toolbar {
+	gap: 8px;
+	justify-content: center;
+}
+
+.tech-color-icon {
+	height: 32px;
+	object-fit: contain;
+	width: 32px;
+}
